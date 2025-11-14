@@ -1,0 +1,113 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Relatório — Sistema de Lista — Pessoas</title>
+  <style>
+    body{font-family: Calibri, 'Segoe UI', Arial, sans-serif; color:#0b2d0b; background:#fff;padding:24px}
+    header{border-bottom:4px solid #14d13f;padding-bottom:12px;margin-bottom:18px}
+    h1{color:#0a7f0a;text-align:center}
+    h2{color:#0f8f0f;text-align:center}
+    .muted{color:#666;font-size:0.95rem}
+    .section{margin-bottom:18px}
+    pre{background:#f6f8f6;padding:12px;border-radius:6px;overflow:auto}
+    table{border-collapse:collapse;width:100%;margin-top:8px}
+    th,td{border:1px solid #ddd;padding:8px;text-align:left}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Relatório de Apresentação</h1>
+    <p class="muted">Projeto: Sistema de Lista — Pessoas</p>
+    <p class="muted">Autor: Kaue Alves da Rocha</p>
+  </header>
+
+  <section class="section">
+    <h2>Resumo</h2>
+    <p>Este projeto é uma aplicação web simples para gerenciar uma lista de pessoas (criar, listar, editar e excluir). Foi implementado com PHP e SQLite, e serve como exemplo prático de CRUD (Create, Read, Update, Delete) em um ambiente leve, fácil de instalar e demonstrar.</p>
+  </section>
+
+  <section class="section">
+    <h2>Objetivo</h2>
+    <ul>
+      <li>Demonstrar um fluxo completo de cadastro e gerenciamento de registros.</li>
+      <li>Permitir execução local rápida usando XAMPP ou o servidor embutido do PHP.</li>
+      <li>Apresentar um front-end simples com templates PHP e um estilo moderno (tema escuro com destaque verde).</li>
+    </ul>
+  </section>
+
+  <section class="section">
+    <h2>Arquitetura e estrutura de arquivos</h2>
+    <p>O projeto tem estrutura minimalista para facilitar compreensão e manutenção.</p>
+    <table>
+      <thead><tr><th>Arquivo / Pasta</th><th>Descrição</th></tr></thead>
+      <tbody>
+        <tr><td><code>index.php</code></td><td>Front controller — roteia ações (listar, criar, editar, excluir) e renderiza templates.</td></tr>
+        <tr><td><code>src/db.php</code></td><td>Classe <code>DB</code> que inicializa a conexão PDO com SQLite e cria a tabela automaticamente.</td></tr>
+        <tr><td><code>src/person.php</code></td><td>Classe <code>Person</code> com métodos <code>all()</code>, <code>find()</code>, <code>create()</code>, <code>update()</code>, <code>delete()</code>.</td></tr>
+        <tr><td><code>templates/</code></td><td>Templates PHP para formulário e lista (<code>form.php</code>, <code>list.php</code>).</td></tr>
+        <tr><td><code>public/css/style.css</code></td><td>Folha de estilo com tema preto e verde, animações de fundo e botões estilizados.</td></tr>
+        <tr><td><code>data/pessoas.sqlite</code></td><td>Arquivo de banco SQLite (criado automaticamente ao rodar o app).</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="section">
+    <h2>Como rodar localmente (passo-a-passo)</h2>
+    <ol>
+      <li>Certifique-se de ter PHP instalado (ou use o PHP do XAMPP). Verifique se a extensão <code>pdo_sqlite</code> está habilitada.</li>
+      <li>Coloque a pasta do projeto em <code>C:\xampp\htdocs\attpalio_similar_project</code> (se usar XAMPP) ou qualquer pasta e rode o servidor embutido do PHP.</li>
+      <li>Iniciar servidor embutido (exemplo usando o PHP do XAMPP):
+        <pre>cd C:\xampp\htdocs\attpalio_similar_project
+C:\xampp\php\php.exe -S localhost:8000 -t C:\xampp\htdocs\attpalio_similar_project</pre>
+      </li>
+      <li>Acesse no navegador: <code>http://localhost:8000/index.php</code> (ou a porta que você escolheu).</li>
+      <li>Ao abrir pela primeira vez a aplicação cria automaticamente o banco <code>data/pessoas.sqlite</code> e a tabela <code>pessoas</code>.</li>
+    </ol>
+  </section>
+
+  <section class="section">
+    <h2>Funcionalidades implementadas</h2>
+    <ul>
+      <li>Listar pessoas com ID, nome e idade.</li>
+      <li>Criar (adicionar) pessoa com nome e idade.</li>
+      <li>Editar pessoa existente.</li>
+      <li>Excluir pessoa com confirmação.</li>
+      <li>Design responsivo e tema preto/verde com animação de fundo e botões com click animation.</li>
+    </ul>
+  </section>
+
+  <section class="section">
+    <h2>Fluxo de dados</h2>
+    <p>O front controller <code>index.php</code> recebe parâmetros GET/POST e chama os métodos do modelo <code>Person</code>. O modelo usa PDO para executar queries preparadas contra o arquivo SQLite.</p>
+  </section>
+
+  
+
+  <section class="section">
+    <h2>Testes realizados</h2>
+    <ul>
+      <li>Criação de registros — verificação de persistência no arquivo SQLite.</li>
+      <li>Edição — validação de atualização dos campos.</li>
+      <li>Exclusão — confirmação ao usuário e remoção correta do registro.</li>
+    </ul>
+  </section>
+
+  <section class="section">
+    <h2>Possíveis melhorias</h2>
+    <ul>
+      <li>Adicionar validação mais rica no frontend (JavaScript) e backend (servidor).</li>
+      <li>Adicionar mensagens flash para feedback (sucesso/erro).</li>
+      <li>Substituir o armazenamento por um banco relacional (MySQL) para uso em produção.</li>
+      <li>Separar templates com um sistema simples de layouts e partials.</li>
+      <li>Gerar um pacote <code>.zip</code> ou instalador e instruções mais formais.</li>
+    </ul>
+  </section>
+
+  
+
+  <footer class="muted">
+    <p>Arquivo de documentação sobre o projeto, para explicar e servir de explicação tambem</p>
+  </footer>
+</body>
+</html>
